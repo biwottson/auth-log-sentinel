@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"><title>auth-log-sentinel</title><style>
+:root{--bg:#070b14;--panel:#0d1424;--line:#1b2740;--txt:#d6e2ff;--mut:#7d8db3;--cy:#2ef2ff;--mg:#b66dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#14204a55,transparent),var(--bg);
+color:var(--txt);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:32px}
+h1{margin:0;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);text-shadow:0 0 14px #2ef2ff66}
+.sub{color:var(--mut);margin:4px 0 24px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card,.panel{background:linear-gradient(180deg,#0f1830,var(--panel));border:1px solid var(--line);border-radius:10px;padding:16px}
+.card .n{font-size:30px;font-weight:700;color:#fff}.card .l{color:var(--mut);text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+.c{border-color:#ff3b5c66;box-shadow:0 0 22px #ff3b5c22 inset}.c .n{color:#ff3b5c}
+.two{display:grid;gap:14px;grid-template-columns:2fr 1fr;margin-top:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+h2{margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mg)}
+.bar{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;margin:6px 0}
+.bar .t{height:8px;background:#16213a;border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--mg),var(--cy))}
+table{width:100%;border-collapse:collapse;margin-top:2px}th{color:var(--mut);font-weight:400;text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid}
+.atk{color:var(--cy);border:1px solid #2ef2ff55;border-radius:4px;padding:0 6px;font-size:11px}
+.bar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button,input{font:inherit;color:var(--txt);background:#0b1226;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button:hover,button.on{border-color:var(--cy);color:var(--cy);box-shadow:0 0 12px #2ef2ff33}
+input{min-width:220px}th.s{cursor:pointer}th.s:hover{color:var(--cy)}tbody tr{cursor:pointer}tbody tr:hover{background:#13203d}
+#drawer{display:none;margin-top:14px;border-color:#2ef2ff55}#drawer.open{display:block}td .sub{margin:0}#drawer h3{margin:0 0 6px;color:var(--cy);font-size:14px}
+#drawer p{margin:4px 0;color:var(--txt)}.sp{flex:1}#toast{position:fixed;right:20px;bottom:20px;background:#0f1830;border:1px solid var(--cy);padding:8px 14px;border-radius:8px;display:none}
+.foot{color:var(--mut);margin-top:22px;font-size:12px}svg text{fill:#7d8db3;font:10px monospace}
+</style></head><body>
+<h1>&#9670; auth-log-sentinel</h1><div class="sub">SSH authentication analysis &middot; findings mapped to MITRE ATT&amp;CK</div>
+<div class="grid"><div class='card '><div class='n'>34</div><div class='l'>Events</div></div><div class='card '><div class='n'>21</div><div class='l'>Failed logins</div></div><div class='card '><div class='n'>13</div><div class='l'>Accepted</div></div><div class='card '><div class='n'>4</div><div class='l'>Findings</div></div><div class='card c'><div class='n'>1</div><div class='l'>Critical</div></div></div>
+<div class="two"><div class="panel"><h2>Failed logins per hour</h2><svg viewBox='0 0 640 150' width='100%' role='img' aria-label='Failed logins per hour'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2ef2ff'/><stop offset='1' stop-color='#b66dff'/></linearGradient></defs><rect x='10.0' y='10.0' width='152.0' height='120.0' rx='2' fill='url(#g)'><title>10:00: 14 failed</title></rect><rect x='165.0' y='130.0' width='152.0' height='0.0' rx='2' fill='url(#g)'><title>11:00: 0 failed</title></rect><rect x='320.0' y='130.0' width='152.0' height='0.0' rx='2' fill='url(#g)'><title>12:00: 0 failed</title></rect><rect x='475.0' y='70.0' width='152.0' height='60.0' rx='2' fill='url(#g)'><title>13:00: 7 failed</title></rect><text x='10' y='146'>Nov 03 10:00</text><text x='550' y='146'>Nov 03 13:00</text></svg></div>
+<div class="panel"><h2>Top attacking IPs</h2><div class='bar'><span>203.0.113.50</span><span class='t'><i style='width:100%'></i></span><span>14</span></div><div class='bar'><span>198.51.100.23</span><span class='t'><i style='width:50%'></i></span><span>7</span></div><h2 style="margin-top:18px">Most targeted accounts</h2><div class='bar'><span>root</span><span class='t'><i style='width:100%'></i></span><span>14</span></div><div class='bar'><span>admin</span><span class='t'><i style='width:7%'></i></span><span>1</span></div><div class='bar'><span>test</span><span class='t'><i style='width:7%'></i></span><span>1</span></div><div class='bar'><span>oracle</span><span class='t'><i style='width:7%'></i></span><span>1</span></div><div class='bar'><span>ubuntu</span><span class='t'><i style='width:7%'></i></span><span>1</span></div></div></div>
+<div class="panel" style="margin-top:14px"><h2>Findings</h2><div class="bar-actions" id="ctl"></div><table id="tbl"><thead><tr><th class="s" data-k="severity">Severity &#8645;</th><th class="s" data-k="rule">Rule &#8645;</th><th class="s" data-k="ip">Source IP &#8645;</th><th>Detail</th><th class="s" data-k="attack">ATT&amp;CK &#8645;</th></tr></thead><tbody></tbody></table><noscript><table><tr><td><span class='tag' style='color:#ff3b5c;border-color:#ff3b5c'>CRITICAL</span></td><td>success_after_failures</td><td>203.0.113.50</td><td>&#x27;root&#x27; logged in at 2026-11-03 10:01:10 after 14 failures<br><span class='sub'>root</span></td><td><span class='atk'>T1078</span></td></tr><tr><td><span class='tag' style='color:#ff9f1c;border-color:#ff9f1c'>HIGH</span></td><td>brute_force</td><td>198.51.100.23</td><td>5 failed logins within 120s starting 13:00:00<br><span class='sub'>admin, ftp, git, oracle, postgres, test, ubuntu</span></td><td><span class='atk'>T1110.001</span></td></tr><tr><td><span class='tag' style='color:#ff9f1c;border-color:#ff9f1c'>HIGH</span></td><td>password_spray</td><td>198.51.100.23</td><td>failed logins against 7 different accounts<br><span class='sub'>admin, ftp, git, oracle, postgres, test, ubuntu</span></td><td><span class='atk'>T1110.003</span></td></tr><tr><td><span class='tag' style='color:#ff9f1c;border-color:#ff9f1c'>HIGH</span></td><td>brute_force</td><td>203.0.113.50</td><td>14 failed logins within 120s starting 10:00:00<br><span class='sub'>root</span></td><td><span class='atk'>T1110.001</span></td></tr></table></noscript></div>
+<div class="panel" id="drawer"></div><div id="toast"></div>
+<div class="foot">Generated by auth-log-sentinel. Self-contained report: nothing leaves this page.</div>
+<script type="application/json" id="data">[{"rule": "success_after_failures", "severity": "critical", "ip": "203.0.113.50", "detail": "'root' logged in at 2026-11-03 10:01:10 after 14 failures", "attack": "T1078", "users": ["root"]}, {"rule": "brute_force", "severity": "high", "ip": "198.51.100.23", "detail": "5 failed logins within 120s starting 13:00:00", "attack": "T1110.001", "users": ["admin", "ftp", "git", "oracle", "postgres", "test", "ubuntu"]}, {"rule": "password_spray", "severity": "high", "ip": "198.51.100.23", "detail": "failed logins against 7 different accounts", "attack": "T1110.003", "users": ["admin", "ftp", "git", "oracle", "postgres", "test", "ubuntu"]}, {"rule": "brute_force", "severity": "high", "ip": "203.0.113.50", "detail": "14 failed logins within 120s starting 10:00:00", "attack": "T1110.001", "users": ["root"]}]</script><script>
+const F=JSON.parse(document.getElementById('data').textContent);
+const ORDER={critical:0,high:1,medium:2},COL={critical:'#ff3b5c',high:'#ff9f1c',medium:'#2ef2ff'};
+const ADVICE={brute_force:'Block the source IP, enforce key-only SSH (PasswordAuthentication no) and add rate limiting or fail2ban.',
+password_spray:'Block the source IP and check every targeted account for weak passwords. Spraying avoids lockouts by trying few passwords per account.',
+success_after_failures:'Treat as a possible compromise: check the session, kill it, rotate credentials and review the account for new keys or persistence.',
+off_hours_login:'Confirm with the account owner that this login was expected. If not, investigate like a compromise.'};
+let sev='all',q='',key='severity',asc=true,sel=null;
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)};
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()};
+const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+const pub=ip=>!/^(10\.|192\.168\.|127\.|172\.(1[6-9]|2\d|3[01])\.|fe80:|::1$)/.test(ip);
+function rows(){let r=F.filter(f=>(sev==='all'||f.severity===sev)&&(!q||JSON.stringify(f).toLowerCase().includes(q)));
+r.sort((a,b)=>{const x=key==='severity'?ORDER[a.severity]:a[key],y=key==='severity'?ORDER[b.severity]:b[key];return(x>y?1:x<y?-1:0)*(asc?1:-1)});return r}
+function draw(){const tb=document.querySelector('#tbl tbody');tb.replaceChildren();
+rows().forEach(f=>{const tr=document.createElement('tr');const s=el('span',f.severity.toUpperCase(),'tag');s.style.color=s.style.borderColor=COL[f.severity];
+const c1=el('td');c1.append(s);const c4=el('td',f.detail);const u=el('div',f.users.slice(0,8).join(', '),'sub');c4.append(u);
+const c5=el('td');c5.append(el('span',f.attack,'atk'));tr.append(c1,el('td',f.rule),el('td',f.ip),c4,c5);tr.onclick=()=>{sel=f;drawer()};tb.append(tr)})}
+function drawer(){const d=$('drawer');d.replaceChildren();d.className='panel open';d.append(el('h3',sel.rule+'  \u2022  '+sel.ip));
+d.append(el('p','Severity: '+sel.severity+'   Technique: '+sel.attack));d.append(el('p',sel.detail));
+d.append(el('p','Accounts: '+sel.users.join(', ')));d.append(el('p','Recommended: '+(ADVICE[sel.rule]||'Investigate.')));
+const a=el('a','Open '+sel.attack+' on attack.mitre.org');a.href='https://attack.mitre.org/techniques/'+sel.attack.replace('.','/')+'/';a.target='_blank';a.rel='noopener noreferrer';a.style.color='#2ef2ff';
+const p=el('p');p.append(a);d.append(p);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function controls(){const c=$('ctl');
+[['all','All'],['critical','Critical'],['high','High'],['medium','Medium']].forEach(([k,l])=>{const n=k==='all'?F.length:F.filter(f=>f.severity===k).length;
+const b=el('button',l+' ('+n+')');b.onclick=()=>{sev=k;[...c.querySelectorAll('button.f')].forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};b.className='f'+(k==='all'?' on':'');c.append(b)});
+const i=document.createElement('input');i.placeholder='Search IP, rule, account...';i.oninput=()=>{q=i.value.toLowerCase();draw()};c.append(i);c.append(el('span','','sp'));
+const mk=(l,fn)=>{const b=el('button',l);b.onclick=fn;c.append(b)};
+mk('Export CSV',()=>dl('findings.csv',['severity,rule,ip,attack,detail,accounts'].concat(rows().map(f=>[f.severity,f.rule,f.ip,f.attack,f.detail,f.users.join(';')].map(cell).join(','))).join('\n'),'text/csv'));
+mk('Export JSON',()=>dl('findings.json',JSON.stringify(rows(),null,2),'application/json'));
+mk('Copy blocklist',()=>{const ips=[...new Set(rows().filter(f=>pub(f.ip)).map(f=>f.ip))];
+const t='# Review before running. Generated by auth-log-sentinel.\n'+ips.map(x=>'sudo ufw deny from '+x+' to any port 22').join('\n');
+navigator.clipboard.writeText(t).then(()=>toast(ips.length+' public IP(s) copied'),()=>toast('Copy blocked by browser'))})}
+document.querySelectorAll('th.s').forEach(th=>th.onclick=()=>{const k=th.dataset.k;asc=key===k?!asc:true;key=k;draw()});
+controls();draw();
+</script></body></html>
