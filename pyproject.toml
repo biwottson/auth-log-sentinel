@@ -7,7 +7,7 @@ name = "auth-log-sentinel"
 version = "0.1.0"
 description = "Detect SSH brute force, password spraying and suspicious logins in Linux auth logs."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Emmanuel Kibiwott" }]
 keywords = ["security", "ssh", "log-analysis", "dfir", "mitre-attack"]
