@@ -1,6 +1,6 @@
 # auth-log-sentinel
 
-![CI](https://github.com/biwottson/auth-log-sentinel/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+![CI](https://github.com/biwottson/auth-log-sentinel/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 A small Python tool that reads a Linux SSH authentication log and flags attacks against it. It uses only the standard library.
 
